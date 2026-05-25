@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Proyecto Amazon</title>
+    
+    <link rel="stylesheet" href="styles/styles-header.css">
+    <link rel="stylesheet" href="styles/styles-productos.css">
+    <link rel="stylesheet" href="styles/cuadro-carrito.css">
+</head>
+<body>
+
+    <header> 
+        <button class="logo"></button>
+        <input type="text" class="buscarTexto">
+        <button class="botonBuscar"></button>
+        <a href="" class="botonOrdenes">Ordenes y rembolsos</a>
+        
+        <div class="carritoDiv">
+            <h1 class="cantidadCarrito">0</h1>
+            <button class="botonCarritoDeCompras"></button>
+        </div>
+    </header>
+
+
+    <div class="contenedorCarrito oculto"></div>
+    <div class="productos"></div>
+
+    <script src="data/data.js"></script>
+    <script src="scripts/amazon-script.js"></script>
+    <script src="scripts/busqueda.js"></script>
+    <script src="scripts/carrito.js"></script>
+</body>
+</html>

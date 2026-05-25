@@ -1,0 +1,110 @@
+body{
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+button{
+    cursor: pointer;
+}
+
+/* HEADER */
+
+header{
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    height: 80px;
+    position: relative;
+    background-color: pink;
+
+    top: 0;
+}
+
+header .logo{
+    width: 300px;
+    height: 70px;
+    
+    border: none;
+    border-radius: 10px;
+
+
+    background-image: url("../fotos/logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+header input{
+    height: 60px;
+    width: 60%;
+    margin-left: 2%;
+    
+    border: none;
+    border-radius: 10px;
+}
+
+header .botonBuscar{
+    width: 50px;
+    height: 60px;
+    
+    border: none;
+    border-radius:  10px;
+    background-image: url("../fotos/lupa.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+header .botonOrdenes{
+    height: 60px;
+    width: 100px;
+
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+
+
+    margin-left: 2%;
+}
+
+header .carritoDiv{
+    position:relative;
+    background-color: pink;
+}
+
+header .cantidadCarrito{
+    position: absolute;
+    width: 40px;
+    height: 40px;
+
+    text-align: center;
+    text-justify: auto;
+    font-size: 30px;
+
+    top: 10%;
+    left: 70%;
+
+    background-color: black;
+    color: white;
+    border-radius: 50%;
+}
+
+header .botonCarritoDeCompras{
+    background-color: pink;
+    width: 150px;
+    height: 60px;
+
+    background-image: url("../fotos/carrito.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    margin-left: 2%;
+    border: none
+}
+
+header .oculto{
+    display: none;
+}
