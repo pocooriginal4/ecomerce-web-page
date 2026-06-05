@@ -44,6 +44,7 @@ function actualizarCarrito(){
 
     let botonIr = document.createElement('button');
     botonIr.textContent = 'Ir al carrito';
+    console.log('simon');
     botonIr.classList.add('botonIr');
     
     contenedorCarrito.appendChild(botonIr);
