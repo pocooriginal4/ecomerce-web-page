@@ -1,0 +1,36 @@
+.contenedorIndividual{
+    display:flex;
+    margin: 5px;
+    margin-left: 10vw;
+
+    align-items: center;
+
+    width: 70vw;
+    background-color: rgb(196, 196, 196);
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.contenedorIndividual img{
+    max-height: 300px;
+}
+
+.contenedorIndividual input{
+    height: 30px;
+    width: 30px;
+    text-align: center;
+}
+
+.contenedorInformacion{
+    margin: 10px;
+}
+
+label{
+    display: block;
+    font-size : 15px;
+}
+
+input[type="radio"]{
+    transform: scale(0.8);
+}

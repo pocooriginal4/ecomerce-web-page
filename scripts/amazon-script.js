@@ -1,20 +1,21 @@
-/* 
-    Constantes
-*/
+import { contenidoProductos } from "../data/data.js";
+import { realizarBusqueda, botonBuscar, valorBusqueda} from "./utils.js/busqueda.js";
+import { productosCarrito } from "./carrito.js";
 
+// Div donde se dibujar los productos
 const productos = document.querySelector('.productos');
-let cantidadCarrito = document.querySelector('.cantidadCarrito');
-const botonCarrito = document.querySelector('.botonCarritoDeCompras');
-const contenedorCarrito = document.querySelector('.contenedorCarrito');
-const productosCarrito = [];
 
 
+/*
+Dibujar el contenido en la pagina
+*/
 function mostrarContenido(arreglo){
     productos.innerHTML = '';
 
     arreglo.forEach(element => {
         let listProductos = document.createElement('div')
-        listProductos.classList.add('contenedorProducto')
+        listProductos.classList.add('contenedorProducto');
+        listProductos.dataset.id = element.id;
 
         let imagen = document.createElement('img');
         imagen.src = element.foto;
@@ -25,11 +26,12 @@ function mostrarContenido(arreglo){
         parrafo.classList.add('nombre');
 
         let precio = document.createElement('p');
-        precio.textContent = `${element.precio.toLocaleString('es-CO')}`;
+        precio.textContent = `${element.precio}`;
         precio.classList.add('precio');
 
         let cantidad =document.createElement('input');
         cantidad.type = 'number';
+        cantidad.min = 1;
         cantidad.classList.add('cantidadLista');
         cantidad.value = 1;
 
@@ -41,7 +43,21 @@ function mostrarContenido(arreglo){
         productos.appendChild(listProductos);
     });
 }
-
 mostrarContenido(contenidoProductos);
 
+/*
+Buscar un producto en la barra de busqueda y mostrarlo
+*/
+function buscarProducto(){
+    let resultadoBusqueda = realizarBusqueda(contenidoProductos);
+    if(resultadoBusqueda.length > 0){
+        mostrarContenido(resultadoBusqueda)
+    }else{
+        productos.innerHTML = 'NO SE PUDIERON ENCONTRAR COINCIDENCIAS';
+    };
+};
+botonBuscar.addEventListener('click', buscarProducto);
 
+valorBusqueda.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter'){buscarProducto()};
+})
