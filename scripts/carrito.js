@@ -35,7 +35,8 @@ export function añadirAlCarrito(objeto){
         precio: precioObjeto, 
         cantidad: cantidadObjeto, 
         foto: fotoObjeto,
-        id: idObjeto});
+        id: idObjeto,
+        opcionEnvio : 1});
     }
     calcularCantidadCarrito();
     actualizarCarrito();
@@ -67,11 +68,17 @@ Mostrar la lista dentro del contenedor del carrito
 export function actualizarCarrito(){
     contenedorCarrito.innerHTML = '';
 
+    if(productosCarrito.length === 0){
+        carritoVacio();
+        localStorage.setItem('carritoGuardado', JSON.stringify(productosCarrito));
+        return;
+    }
+
     let botonIr = document.createElement('a');
     botonIr.textContent = 'Ir al carrito';
     botonIr.href = '../checkout.html';
     botonIr.classList.add('botonIr');
-    
+
     contenedorCarrito.appendChild(botonIr);
 
     let precioTotal = document.createElement('p');
@@ -92,6 +99,7 @@ export function actualizarCarrito(){
 
         let divProducto = document.createElement('div')
         divProducto.classList.add('divisionProductoCarrito');
+        divProducto.dataset.id = elemento.id;
 
         let borrar = document.createElement('button');
         borrar.classList.add('quitarDelCarrito');
@@ -100,7 +108,7 @@ export function actualizarCarrito(){
         divProducto.append(nombre,precio,cantidad,borrar);
         contenedorCarrito.appendChild(divProducto);
     });
-    
+
     localStorage.setItem('carritoGuardado', JSON.stringify(productosCarrito));
     calcularCantidadCarrito()
 }
@@ -111,24 +119,23 @@ Eliminar un objeto del carrito
 
 contenedorCarrito.addEventListener('click', (e)=>{
     if(e.target.classList.contains('quitarDelCarrito')){
-        borrarDelCarrito(e.target)
+        borrarDelCarrito(e.target, productosCarrito);
+        actualizarCarrito();
+        calcularCantidadCarrito()
     }
-    carritoVacio()
-    calcularCantidadCarrito()
 })
 
-function borrarDelCarrito (productoBorrar){
-    console.log(productoBorrar.id);
-    let producto = productoBorrar.parentElement.querySelector('.nombreProducto').textContent;
-    let objetivo = productosCarrito.find(p=> p.nombre === producto);
-    let objetivoIndex = productosCarrito.findIndex(p => p.nombre === producto);
+export function borrarDelCarrito (idProductoBorrar,arreglo){
+    let producto = idProductoBorrar.parentElement.dataset.id;
+
+    let objetivo = arreglo.find(p=> p.id === producto);
+    let objetivoIndex = arreglo.findIndex(p => p.id === producto);
 
     if(objetivo.cantidad > 1){
         objetivo.cantidad --;
     }else if(objetivo.cantidad === 1){
-        productosCarrito.splice(objetivoIndex,1);
+        arreglo.splice(objetivoIndex,1);
     }
-    actualizarCarrito();
 }
 
 

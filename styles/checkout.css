@@ -1,16 +1,38 @@
+.carritoRecibo{
+    display:flex;
+}
+
 .contenedorIndividual{
+    position: relative; /* añadido para que la fecha se posicione dentro de este div */
     display:flex;
     margin: 5px;
-    margin-left: 10vw;
+    margin-left: 5vw;
 
     align-items: center;
 
-    width: 70vw;
+    width: 60vw;
     background-color: rgb(196, 196, 196);
     border: 2px solid black;
     border-radius: 10px;
     padding: 10px;
+
+    padding-top: 45px; /* espacio para la fecha */
 }
+
+.contenedorCabecera{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 100%;
+    z-index: 10;
+}
+
+.diaDeHoyTexto{
+    margin-left: 0;
+    color: green;
+    font-weight: bolder;
+}
+
 
 .contenedorIndividual img{
     max-height: 300px;
@@ -33,4 +55,9 @@ label{
 
 input[type="radio"]{
     transform: scale(0.8);
+}
+
+
+.divRecibo{
+    border: 2px solid black;
 }
