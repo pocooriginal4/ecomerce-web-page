@@ -43,8 +43,6 @@ export function calcularVenta(){
         let opcionEnvio =opcionesDeEnvio.find(p => p.id === seleccionado);
 
         let cantidadActual = Number(cantidades[index].value);
-        console.log(`la cantidad variable ${cantidades}`);
-        console.log(`cantidad actual osea en orden ${cantidadActual}`);
 
         let compra = {
             id: producto.id,

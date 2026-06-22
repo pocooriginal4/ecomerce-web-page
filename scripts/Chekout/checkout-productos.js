@@ -4,26 +4,23 @@ import { borrarProducto } from "./chekout-carrito.js";
 const contenedor = document.querySelector('.contenedorProductos');
 let productosCarrito = JSON.parse(localStorage.getItem('carritoGuardado')) ||[];
 const botonBorrarCache = document.querySelector('.borrarCache');
-const botonRegresar = document.querySelector('.regresar');
+const botonLogo = document.querySelector('.logo');
 
 // fechas
 const hoy = dayjs();
 const fechaEntrega = hoy.add(7,'days');
-console.log(fechaEntrega.format('dddd, MMM, D'));
-
 
 botonBorrarCache.addEventListener('click', ()=>{
     localStorage.removeItem('carritoGuardado');
     window.location.href = 'amazon.html';
 });
 
-botonRegresar.addEventListener('click', ()=>{
+botonLogo.addEventListener('click', ()=>{
     window.location.href = 'amazon.html';
 });
 
 
 export function mostrarProductos(arreglo){
-    console.log(productosCarrito);
     contenedor.innerHTML = '';
 
     if(arreglo.length === 0){
