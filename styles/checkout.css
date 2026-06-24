@@ -1,63 +1,172 @@
+/*
+GENERAL
+*/
+body{
+    background:#f4f4f4;
+}
+
+/*
+CONTENEDOR PRINCIPAL
+*/
+
 .carritoRecibo{
     display:flex;
+    gap:30px;
+    padding:30px;
+    align-items:flex-start;
 }
+
+
+/*
+PRODUCTOS
+*/
+
+.contenedorProductos{
+    width:75%;
+}
+
+
+/*
+PRODUCTO INDIVIDUAL
+*/
 
 .contenedorIndividual{
-    position: relative; /* añadido para que la fecha se posicione dentro de este div */
-    display:flex;
-    margin: 5px;
-    margin-left: 5vw;
-
-    align-items: center;
-
-    width: 60vw;
-    background-color: rgb(196, 196, 196);
-    border: 2px solid black;
-    border-radius: 10px;
-    padding: 10px;
-
-    padding-top: 45px; /* espacio para la fecha */
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:25px;
+    display:grid;
+    grid-template-columns:180px 250px 1fr;
+    grid-template-rows:auto auto;
+    gap:20px;
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.12);
 }
 
+/*
+FECHA ENVIO
+*/
+
 .contenedorCabecera{
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    width: 100%;
-    z-index: 10;
+    grid-column:1 / 4;
 }
 
 .diaDeHoyTexto{
-    margin-left: 0;
-    color: green;
-    font-weight: bolder;
+    margin:0;
+    font-size:24px;
+    font-weight:bold;
+    color:#16a34a;
 }
 
+/*
+IMAGEN
+*/
 
 .contenedorIndividual img{
-    max-height: 300px;
+    width:160px;
+    height:160px;
+    object-fit:contain;
 }
 
-.contenedorIndividual input{
-    height: 30px;
-    width: 30px;
-    text-align: center;
-}
+/*
+INFORMACION PRODUCTO
+*/
 
 .contenedorInformacion{
-    margin: 10px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
 }
 
-label{
-    display: block;
-    font-size : 15px;
+.nombre{
+    font-size:22px;
+    font-weight:bold;
 }
 
-input[type="radio"]{
-    transform: scale(0.8);
+.precio{
+    font-size:20px;
 }
 
+.cantidadVariable{
+    width:70px;
+    height:35px;
+    text-align:center;
+}
+
+.eliminarDelCarrito{
+    width:150px;
+    padding:10px;
+    background:#dc2626;
+    color:white;
+    border:none;
+    border-radius:10px;
+}
+
+/*
+OPCIONES ENVIO
+*/
+
+.divOpcionesDePago{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:15px;
+}
+
+.divOpcionesDePago label{
+    background:#fafafa;
+    border:1px solid #ddd;
+    padding:15px;
+    border-radius:12px;
+}
+
+/*
+RECIBO
+*/
+
+.contenedorPrecios{
+    width:300px;
+    position:sticky;
+    top:100px;
+}
 
 .divRecibo{
-    border: 2px solid black;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.15);
+}
+
+.divRecibo p{
+    display:flex;
+    justify-content:space-between;
+    font-size:18px;
+}
+
+/*
+BOTON COMPRAR
+*/
+
+.botonComprar{
+    width:100%;
+    padding:15px;
+    margin-top:20px;
+    background:#16a34a;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    position:sticky;
+    bottom:20px;
+}
+
+/*
+RADIO BUTTON
+*/
+
+input[type="radio"]{
+    transform:scale(.9);
 }

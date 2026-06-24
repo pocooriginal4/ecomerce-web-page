@@ -1,110 +1,155 @@
+*{
+    box-sizing:border-box;
+}
+
+
 body{
-    margin: 0;
-    font-family: 'Courier New', Courier, monospace;
+    margin:0;
+    font-family:"Segoe UI", Arial, sans-serif;
+    background:#f3f4f6;
+    color:#222;
 }
 
-button{
-    cursor: pointer;
-}
-
-/* HEADER */
+/*
+HEADER
+*/
 
 header{
-    position: relative;
-
-    display: flex;
-    align-items: center;
-
-    height: 80px;
-    position: relative;
-    background-color: pink;
-
-    top: 0;
+    height:75px;
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:25px;
+    padding:0 35px;
+    background:#111827;
+    box-shadow:
+    0 4px 15px rgba(0,0,0,.25);
+    position:sticky;
+    top:0;
+    z-index:1000;
 }
 
-header .logo{
-    width: 300px;
-    height: 70px;
-    
-    border: none;
-    border-radius: 10px;
+/*
+LOGO
+*/
 
-
-    background-image: url("../fotos/logo.png");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
+.logo{
+    width:100px;
+    height:60px;
+    border:none;
+    cursor:pointer;
+    background-image:url("../fotos/logo.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-color:transparent;
+    flex-shrink:0;
 }
 
-header input{
-    height: 60px;
-    width: 60%;
-    margin-left: 2%;
-    
-    border: none;
-    border-radius: 10px;
+/*
+BUSCADOR
+*/
+
+.buscarTexto{
+    flex:1;
+    height:42px;
+    border:none;
+    border-radius:10px;
+    padding:0 18px;
+    font-size:16px;
+    outline:none;
 }
 
-header .botonBuscar{
-    width: 50px;
-    height: 60px;
-    
-    border: none;
-    border-radius:  10px;
-    background-image: url("../fotos/lupa.png");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
+.botonBuscar{
+    width:45px;
+    height:42px;
+    margin-left:-15px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background-image:url("../fotos/lupa.png");
+    background-size:25px;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-color:#f59e0b;
+    transition:.2s;
 }
 
-header .botonOrdenes{
-    height: 60px;
-    width: 100px;
-
-    font-size: 20px;
-    font-weight: bold;
-    color: white;
-
-
-    margin-left: 2%;
+.botonBuscar:hover{
+    transform:scale(1.05);
 }
 
-header .carritoDiv{
+/*
+ORDENES
+*/
+
+.botonOrdenes{
+    color:white;
+    text-decoration:none;
+    white-space:nowrap;
+    font-size:15px;
+    font-weight:500;
+}
+
+.botonOrdenes:hover{
+    color:#f59e0b;
+}
+
+/*
+CARRITO
+*/
+
+.carritoDiv{
+    display:flex;
+    align-items:center;
+    justify-content:center;
     position:relative;
-    background-color: pink;
+    margin-left:10px;
 }
 
-header .cantidadCarrito{
-    position: absolute;
-    width: 40px;
-    height: 40px;
-
-    text-align: center;
-    text-justify: auto;
-    font-size: 30px;
-
-    top: 10%;
-    left: 70%;
-
-    background-color: black;
-    color: white;
-    border-radius: 50%;
+.botonCarritoDeCompras{
+    width:50px;
+    height:50px;
+    border:none;
+    cursor:pointer;
+    background-image:url("../fotos/carrito.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-color:transparent;
 }
 
-header .botonCarritoDeCompras{
-    background-color: pink;
-    width: 150px;
-    height: 60px;
-
-    background-image: url("../fotos/carrito.png");
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-
-    margin-left: 2%;
-    border: none
+.cantidadCarrito{
+    position:absolute;
+    top:-5px;
+    right:-5px;
+    width:23px;
+    height:23px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#ef4444;
+    color:white;
+    border-radius:50%;
+    font-size:13px;
+    font-weight:bold;
+    z-index:2;
 }
 
-header .oculto{
-    display: none;
+/*
+RESPONSIVE
+*/
+
+@media(max-width:800px){
+    header{
+        padding:0 15px;
+        gap:10px;
+    }
+
+    .botonOrdenes{
+        display:none;
+    }
+    .logo{
+        width:70px;
+    }
 }
