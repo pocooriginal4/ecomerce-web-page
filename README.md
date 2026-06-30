@@ -2,6 +2,14 @@
 
 A functional e-commerce web app inspired by Amazon, built with vanilla JavaScript, HTML, and CSS.
 
+
+<img width="1867" height="974" alt="imagen" src="https://github.com/user-attachments/assets/774319d4-49df-4dc9-92cd-d20e8d528eb6" />
+<img width="1853" height="869" alt="imagen" src="https://github.com/user-attachments/assets/59c30a6d-9178-44b6-bc9a-e4d81ca8067c" />
+<img width="1866" height="998" alt="imagen" src="https://github.com/user-attachments/assets/56eb4897-a753-4689-a366-fd4be5c4b7d2" />
+
+
+
+
 ## Features
 
 - Product listing with search
